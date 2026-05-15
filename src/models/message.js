@@ -13,8 +13,8 @@ class Message {
     if (chatId == NaN || userId == NaN) throw new Error("Error id de chat");
 
     const { rows } = await pool.query(
-      "SELECT m.userId, m.content, m.messageDate FROM messages m JOIN members me ON me.chatId = m.chatId WHERE m.chatId = $1 AND me.userId = $2 ORDER BY messageDate ASC limit $3 OFFSET $4",
-      [chatId, userId, limit, offset],
+      "SELECT m.userId, m.content, m.messageDate FROM messages m JOIN members me ON me.chatId = m.chatId WHERE m.chatId = $1 AND me.userId = $2 ORDER BY messageDate ASC",
+      [chatId, userId],
     );
 
     return rows.map((message) => new Message(message));
